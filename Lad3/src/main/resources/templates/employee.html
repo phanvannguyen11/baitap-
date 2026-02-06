@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee</title>
+</head>
+<body>
+
+<h2>Thông tin nhân viên</h2>
+<p>ID: <span th:text="${employee.id}"></span></p>
+<p>Name: <span th:text="${employee.name}"></span></p>
+<p>Salary: <span th:text="${employee.salary}"></span></p>
+
+<hr>
+
+<h2>Danh sách nhân viên</h2>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Salary</th>
+    </tr>
+
+    <tr th:each="emp : ${employees}">
+        <td th:text="${emp.id}"></td>
+        <td th:text="${emp.name}"></td>
+        <td th:text="${emp.salary}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

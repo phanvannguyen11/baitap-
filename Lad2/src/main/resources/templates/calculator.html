@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Máy tính đơn giản</title>
+</head>
+<body>
+
+<h2>Máy tính đơn giản</h2>
+
+<form action="/calculate" method="post">
+    <input type="number" name="a" placeholder="Nhập số a" required>
+    <br><br>
+
+    <input type="number" name="b" placeholder="Nhập số b" required>
+    <br><br>
+
+    <select name="operator">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select>
+
+    <br><br>
+    <button type="submit">Tính</button>
+</form>
+
+<hr>
+
+<div th:if="${result != null}">
+    <h3>Kết quả: <span th:text="${result}"></span></h3>
+</div>
+
+<div th:if="${error != null}">
+    <h3 style="color:red" th:text="${error}"></h3>
+</div>
+
+</body>
+</html>
